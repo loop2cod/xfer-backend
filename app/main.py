@@ -170,6 +170,8 @@ async def redis_health_check():
     """Redis health check"""
     try:
         from app.db.database import redis_client
+import utils.transport
+import utils.session
         await redis_client.ping()
         return {
             "status": "healthy",
